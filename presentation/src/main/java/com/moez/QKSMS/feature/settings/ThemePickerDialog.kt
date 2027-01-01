@@ -445,9 +445,9 @@ class ThemePickerDialog : DialogFragment() {
         private var selectedColor: Int = initialSelected
 
         fun setSelectedColor(color: Int) {
+            if (selectedColor == color) return
             val old = colorList.indexOf(selectedColor)
             val new = colorList.indexOf(color)
-            if (old == new) return
             selectedColor = color
             if (old >= 0) notifyItemChanged(old)
             if (new >= 0) notifyItemChanged(new)
