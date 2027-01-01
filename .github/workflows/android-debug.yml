@@ -1,6 +1,8 @@
 name: Android debug build
 
 on:
+  push:
+    branches: [ogdr-named-icon-colors]
   pull_request:
     branches: [main]
   workflow_dispatch:
