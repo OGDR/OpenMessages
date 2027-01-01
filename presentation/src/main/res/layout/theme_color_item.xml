@@ -1,21 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<io.openmessages.common.widget.SquareFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="6dp">
+    android:orientation="vertical"
+    android:gravity="center">
 
-    <View
-        android:id="@+id/colorCircle"
+    <io.openmessages.common.widget.SquareFrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/circle" />
+        android:layout_height="wrap_content"
+        android:padding="6dp">
 
-    <ImageView
-        android:id="@+id/checkIcon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_gravity="center"
-        android:src="@drawable/ic_check_white_24dp"
+        <View
+            android:id="@+id/colorCircle"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/circle" />
+
+        <ImageView
+            android:id="@+id/checkIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_check_white_24dp"
+            android:visibility="gone" />
+
+    </io.openmessages.common.widget.SquareFrameLayout>
+
+    <TextView
+        android:id="@+id/colorLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="2"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="11sp"
         android:visibility="gone" />
 
-</io.openmessages.common.widget.SquareFrameLayout>
+</LinearLayout>

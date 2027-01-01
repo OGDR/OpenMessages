@@ -66,7 +66,7 @@ class LauncherIconManager @Inject constructor(
 
         // Ordered to match the material color grid in ThemePickerDialog.
         // Each pair is (argb color int, alias name suffix).
-        val ICON_ALIASES: List<Pair<Int, String>> = listOf(
+        val STANDARD_ICON_ALIASES: List<Pair<Int, String>> = listOf(
             0xFF7B2DDC.toInt() to "Violet",
             0xFFD32F2F.toInt() to "Red",
             0xFFE91E63.toInt() to "Pink",
@@ -87,6 +87,26 @@ class LauncherIconManager @Inject constructor(
             0xFF795548.toInt() to "Brown",
             0xFF9E9E9E.toInt() to "Gray",
             0xFF607D8B.toInt() to "BlueGray"
+        )
+
+        // OGDR variants reuse the same launcher-alias mechanism and message glyph.
+        // Their names are shown in a dedicated, labelled section of the App icon tab.
+        val OGDR_ICON_ALIASES: List<Pair<Int, String>> = listOf(
+            0xFF071426.toInt() to "MidnightBlue",
+            0xFF075BCE.toInt() to "ElectricBlue",
+            0xFF00BFD8.toInt() to "OgdrCyan",
+            0xFFAEB8C5.toInt() to "MetallicSilver",
+            0xFF171B25.toInt() to "BlackChrome"
+        )
+
+        val ICON_ALIASES: List<Pair<Int, String>> = STANDARD_ICON_ALIASES + OGDR_ICON_ALIASES
+
+        val OGDR_ICON_LABELS: Map<Int, String> = mapOf(
+            0xFF071426.toInt() to "Midnight Blue",
+            0xFF075BCE.toInt() to "Electric Blue",
+            0xFF00BFD8.toInt() to "OGDR Cyan",
+            0xFFAEB8C5.toInt() to "Metallic Silver",
+            0xFF171B25.toInt() to "Black Chrome"
         )
 
         /** Returns the alias color from [ICON_ALIASES] that is perceptually closest to [color]. */

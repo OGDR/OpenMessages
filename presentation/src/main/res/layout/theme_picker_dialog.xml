@@ -168,6 +168,27 @@
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
 
+            <io.openmessages.common.widget.QkTextView
+                android:id="@+id/ogdrIconColorSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:text="@string/theme_icon_ogdr_colors"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/ogdrIconColorGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="8dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
         </LinearLayout>
 
     </LinearLayout>

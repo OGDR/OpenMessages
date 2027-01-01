@@ -67,6 +67,7 @@ class ThemePickerDialog : DialogFragment() {
     private lateinit var binding: ThemePickerDialogBinding
     private lateinit var colorAdapter: ColorGridAdapter
     private lateinit var iconColorAdapter: ColorGridAdapter
+    private lateinit var ogdrIconColorAdapter: ColorGridAdapter
 
     private var selectedColor: Int = DEFAULT_COLOR
     private var selectedIconColor: Int = DEFAULT_COLOR
@@ -177,11 +178,20 @@ class ThemePickerDialog : DialogFragment() {
         if (recipientId == 0L) {
             selectedIconColor = restored?.getInt(STATE_SELECTED_ICON_COLOR) ?: prefs.appIconColor.get()
             iconColorAdapter = ColorGridAdapter(
-                LauncherIconManager.ICON_ALIASES.map { it.first }, selectedIconColor
+                LauncherIconManager.STANDARD_ICON_ALIASES.map { it.first }, selectedIconColor
             ) { color -> selectIconColor(color) }
             binding.iconColorGrid.layoutManager = GridLayoutManager(requireContext(), 4)
             binding.iconColorGrid.adapter = iconColorAdapter
             binding.iconColorGrid.itemAnimator = null
+
+            ogdrIconColorAdapter = ColorGridAdapter(
+                LauncherIconManager.OGDR_ICON_ALIASES.map { it.first },
+                selectedIconColor,
+                LauncherIconManager.OGDR_ICON_LABELS
+            ) { color -> selectIconColor(color) }
+            binding.ogdrIconColorGrid.layoutManager = GridLayoutManager(requireContext(), 3)
+            binding.ogdrIconColorGrid.adapter = ogdrIconColorAdapter
+            binding.ogdrIconColorGrid.itemAnimator = null
             binding.iconFollowTheme.isChecked =
                 restored?.getBoolean(STATE_ICON_FOLLOWS_THEME) ?: prefs.linkIconToTheme.get()
             binding.iconFollowTheme.setOnCheckedChangeListener { _, _ -> updateIconGridVisibility() }
@@ -316,13 +326,17 @@ class ThemePickerDialog : DialogFragment() {
 
     /** The app-icon grid is only relevant when the icon is NOT following the theme colour. */
     private fun updateIconGridVisibility() {
-        binding.iconColorGrid.isVisible = !binding.iconFollowTheme.isChecked
+        val showColors = !binding.iconFollowTheme.isChecked
+        binding.iconColorGrid.isVisible = showColors
+        binding.ogdrIconColorSection.isVisible = showColors
+        binding.ogdrIconColorGrid.isVisible = showColors
     }
 
     /** Remember the independently-chosen app-icon colour and move the check to it. */
     private fun selectIconColor(color: Int) {
         selectedIconColor = color
         iconColorAdapter.setSelectedColor(color)
+        ogdrIconColorAdapter.setSelectedColor(color)
     }
 
     private fun saveIconChoice() {
@@ -424,15 +438,16 @@ class ThemePickerDialog : DialogFragment() {
     private inner class ColorGridAdapter(
         private val colorList: List<Int>,
         initialSelected: Int,
+        private val labels: Map<Int, String> = emptyMap(),
         private val onColorSelected: (Int) -> Unit
     ) : RecyclerView.Adapter<ColorGridAdapter.ViewHolder>() {
 
         private var selectedColor: Int = initialSelected
 
         fun setSelectedColor(color: Int) {
+            if (selectedColor == color) return
             val old = colorList.indexOf(selectedColor)
             val new = colorList.indexOf(color)
-            if (old == new) return
             selectedColor = color
             if (old >= 0) notifyItemChanged(old)
             if (new >= 0) notifyItemChanged(new)
@@ -448,6 +463,8 @@ class ThemePickerDialog : DialogFragment() {
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val color = colorList[position]
             holder.binding.colorCircle.setBackgroundTint(color)
+            holder.binding.colorLabel.text = labels[color].orEmpty()
+            holder.binding.colorLabel.isVisible = labels.containsKey(color)
             val isSelected = color == selectedColor
             holder.binding.checkIcon.isVisible = isSelected
             if (isSelected) {

@@ -168,7 +168,7 @@ class Preferences @Inject constructor(
     val copyCodeFromNotification = rxPrefs.getBoolean("copyCodeFromNotification", true)
     val notifAction1 = rxPrefs.getInteger("notifAction1", NOTIFICATION_ACTION_READ)
     val notifAction2 = rxPrefs.getInteger("notifAction2", NOTIFICATION_ACTION_REPLY)
-    val notifAction3 = rxPrefs.getInteger("notifAction3", NOTIFICATION_ACTION_NONE)
+    val notifAction3 = rxPrefs.getInteger("notifAction3", NOTIFICATION_ACTION_DELETE)
     val qkreply = rxPrefs.getBoolean("qkreply", Build.VERSION.SDK_INT < Build.VERSION_CODES.N)
     val qkreplyTapDismiss = rxPrefs.getBoolean("qkreplyTapDismiss", true)
     val sendDelay = rxPrefs.getInteger("sendDelay", SEND_DELAY_NONE)
@@ -209,6 +209,11 @@ class Preferences @Inject constructor(
                 else -> NIGHT_MODE_OFF
             })
             nightModeSummary.delete()
+        }
+
+        // Enable the Delete notification action for existing installs that still have the old empty third action.
+        if (notifAction3.get() == NOTIFICATION_ACTION_NONE) {
+            notifAction3.set(NOTIFICATION_ACTION_DELETE)
         }
 
         // Migrate from the old separate on/off toggle now that it's merged into sendSoundId itself
