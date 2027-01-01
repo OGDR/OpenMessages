@@ -211,6 +211,11 @@ class Preferences @Inject constructor(
             nightModeSummary.delete()
         }
 
+        // Enable the Delete notification action for existing installs that still have the old empty third action.
+        if (notifAction3.get() == NOTIFICATION_ACTION_NONE) {
+            notifAction3.set(NOTIFICATION_ACTION_DELETE)
+        }
+
         // Migrate from the old separate on/off toggle now that it's merged into sendSoundId itself
         val oldSendSoundEnabled = rxPrefs.getBoolean("sendSound")
         if (oldSendSoundEnabled.isSet) {
